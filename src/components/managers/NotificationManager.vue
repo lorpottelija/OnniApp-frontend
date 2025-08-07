@@ -1,5 +1,5 @@
 <template>
-  <v-snackbar
+  <!--v-snackbar
     v-model="$store.state.snackbar.status"
     :close-on-back="false"
     :close-on-content-click="false"
@@ -15,20 +15,18 @@
         OK
       </v-btn>
     </template>
-  </v-snackbar>
+  </!--v-snackbar-->
   <slot></slot>
 </template>
 
 <script>
 export default {
-  name: 'NotificationManager',
-  data: () => ({
-
-  }),
+  name: "NotificationManager",
+  data: () => ({}),
   computed: {
     message: function () {
       let val = this.$store.state.snackbar.message;
-      if (typeof val === 'string') {
+      if (typeof val === "string") {
         return val;
       }
       if (val.response) {
@@ -36,21 +34,17 @@ export default {
         let obj = val.response.data.message;
         if (typeof obj === "object") {
           let text = "";
-          Object.keys(obj).forEach(function(key) {
+          Object.keys(obj).forEach(function (key) {
             text += obj[key] + "\n";
           });
           return text;
         }
         return val.response.data.message;
       }
-      return "?????"
-    }
+      return "?????";
+    },
   },
-  methods: {
-
-  },
-  beforeMount() {
-
-  }
+  methods: {},
+  beforeMount() {},
 };
 </script>

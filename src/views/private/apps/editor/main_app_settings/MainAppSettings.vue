@@ -3,11 +3,13 @@
     <template v-if="!loading" v-slot:action>
       <v-menu location="center">
         <template v-slot:activator="{ props }">
-          <v-btn icon="mdi-dots-vertical" v-bind="props"/>
+          <v-btn icon="mdi-dots-vertical" v-bind="props" />
         </template>
         <v-list>
           <v-list-item @click="modalRemoveIsOpen = true">
-            <v-list-item-title class="text-red-accent-3">{{ $tr('project', 'key_388') }}</v-list-item-title>
+            <v-list-item-title class="text-red-accent-3">{{
+              $tr("project", "key_388")
+            }}</v-list-item-title>
           </v-list-item>
         </v-list>
       </v-menu>
@@ -80,23 +82,18 @@
       </v-col>
     </v-row>
   </v-container>
-  <FixedFooter
-    v-if="!loading"
-    ref="footer"
-  >
-    <v-btn color="primary" variant="flat" :loading="isUpdate" @click="updateMain">
-      {{ $tr('project', 'key_33') }}
+  <FixedFooter v-if="!loading" ref="footer">
+    <v-btn
+      color="primary"
+      variant="flat"
+      :loading="isUpdate"
+      @click="updateMain"
+    >
+      {{ $tr("project", "key_33") }}
     </v-btn>
   </FixedFooter>
-  <v-dialog
-    max-width="680"
-    scrollable
-    v-model="modalLangIsOpen"
-  >
-    <SelectLanguage
-      @close="modalLangIsOpen = false"
-      @change="changeIso"
-    />
+  <v-dialog max-width="680" scrollable v-model="modalLangIsOpen">
+    <SelectLanguage @close="modalLangIsOpen = false" @change="changeIso" />
   </v-dialog>
   <v-dialog
     max-width="560"
@@ -105,10 +102,7 @@
     :no-click-animation="true"
     v-model="modalRemoveIsOpen"
   >
-    <RemoveApp
-      :uid="$route.params.uid"
-      @close="modalRemoveIsOpen = false"
-    />
+    <RemoveApp :uid="$route.params.uid" @close="modalRemoveIsOpen = false" />
   </v-dialog>
 </template>
 
@@ -121,8 +115,8 @@ import SelectLanguage from "@/components/modals/SelectLanguage.vue";
 import RemoveApp from "@/components/modals/RemoveApp.vue";
 
 export default {
-  name: 'MainAppSettings',
-  components: {RemoveApp, SelectLanguage, FixedFooter, ScreenLock, PageBar},
+  name: "MainAppSettings",
+  components: { RemoveApp, SelectLanguage, FixedFooter, ScreenLock, PageBar },
   data: () => ({
     loading: true,
     name: "",
@@ -134,10 +128,10 @@ export default {
     language: "",
     modalLangIsOpen: false,
     isUpdate: false,
-    modalRemoveIsOpen: false
+    modalRemoveIsOpen: false,
   }),
   watch: {
-    '$route.params.uid': function() {
+    "$route.params.uid": function () {
       this.loading = true;
       this.getSettingsData();
     },
@@ -146,35 +140,38 @@ export default {
     orientItems: function () {
       return [
         {
-          title: this.$tr('project', 'key_30'),
-          value: 0
+          title: this.$tr("project", "key_30"),
+          value: 0,
         },
         {
-          title: this.$tr('project', 'key_31'),
-          value: 1
+          title: this.$tr("project", "key_31"),
+          value: 1,
         },
         {
-          title: this.$tr('project', 'key_32'),
-          value: 2
-        }
+          title: this.$tr("project", "key_32"),
+          value: 2,
+        },
       ];
-    }
+    },
   },
   methods: {
     getSettingsData() {
-      projectsService.getMainInfo(this.$route.params.uid).then((res) => {
-        const data = res.data;
-        this.name = data.name;
-        this.link = data.link;
-        this.appId = data.app_id;
-        this.email = data.email;
-        this.orientation = data.orientation;
-        this.user_agent = data.user_agent;
-        this.language = data.language;
-        this.loading = false;
-      }).catch(e => {
-        this.$store.commit('openSnackbar', e);
-      });
+      projectsService
+        .getMainInfo(this.$route.params.uid)
+        .then((res) => {
+          const data = res.data;
+          this.name = data.name;
+          this.link = data.link;
+          this.appId = data.app_id;
+          this.email = data.email;
+          this.orientation = data.orientation;
+          this.user_agent = data.user_agent;
+          this.language = data.language;
+          this.loading = false;
+        })
+        .catch((e) => {
+          this.$store.commit("openSnackbar", e);
+        });
     },
     changeIso(val) {
       this.language = val.toUpperCase();
@@ -182,27 +179,30 @@ export default {
     },
     updateMain() {
       this.isUpdate = true;
-      projectsService.updateMainSettings(this.$route.params.uid, {
-        link: this.link,
-        name: this.name,
-        app_id: this.appId,
-        user_agent: this.user_agent,
-        orientation: this.orientation,
-        language: this.language,
-        email: this.email
-      }).then(() => {
-        this.isUpdate = false;
-        this.$refs.footer.showSuccessAlert();
-        this.$emit("force_update_name");
-        this.$emit("preview-update");
-      }).catch(e => {
-        this.$store.commit('openSnackbar', e);
-        this.isUpdate = false;
-      });
-    }
+      projectsService
+        .updateMainSettings(this.$route.params.uid, {
+          link: this.link,
+          name: this.name,
+          app_id: this.appId,
+          user_agent: this.user_agent,
+          orientation: this.orientation,
+          language: this.language,
+          email: this.email,
+        })
+        .then(() => {
+          this.isUpdate = false;
+          this.$refs.footer.showSuccessAlert();
+          this.$emit("force_update_name");
+          this.$emit("preview-update");
+        })
+        .catch((e) => {
+          this.$store.commit("openSnackbar", e);
+          this.isUpdate = false;
+        });
+    },
   },
   beforeMount() {
     this.getSettingsData();
-  }
+  },
 };
 </script>
