@@ -2,13 +2,13 @@
   <PageBar :title="$tr('admin', 'key_1')" />
   <PageLoading v-if="loading" />
   <v-container fluid v-else>
-    <v-alert
+    <!--v-alert
       v-for="notification in notifications"
       type="error"
       :text="notification"
       variant="tonal"
       class="mb-3"
-    ></v-alert>
+    ></!--v-alert-->
     <v-row class="mt-3">
       <v-col md="3" sm="12" cols="12" class="py-0">
         <div class="border rounded pa-4">
@@ -307,7 +307,7 @@ export default {
     this.getCounts();
   },
 
-  data: () => ({
+  /*  data: () => ({
     notifications: [], // Важно инициализировать!
     code: "",
     isActive: false,
@@ -327,6 +327,6 @@ export default {
   },
   mounted() {
     this.getLicenseData();
-  },
+  },*/
 };
 </script>
